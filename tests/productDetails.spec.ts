@@ -1,17 +1,14 @@
-import {test, expect } from "@playwright/test";
-import { HomePage } from "../pages/home.page";
-import { ProductDetailsPage } from "../pages/productDetails.page";
+import { expect } from "@playwright/test";
+import { test } from '../app.fixtures';
 
-test('Verify user can view product details', async({page}) =>{
-const homePage = new HomePage(page);
-const productDetailsPage = new ProductDetailsPage(page);
+test('Verify user can view product details', async({app, page}) =>{
     //Open URL: https://practicesoftwaretesting.com/
-await homePage.goto();
-await homePage.openProduct('Combination Pliers');
+await app.homePage.goto();
+await app.homePage.openProduct('Combination Pliers');
 
   await expect(page).toHaveURL(/product/);
 
-  await productDetailsPage.verifyProductDetails(
+  await app.productDetailsPage.verifyProductDetails(
     'Combination Pliers',
     '14.15'
   );
