@@ -1,4 +1,4 @@
-import { Locator, Page } from "@playwright/test";
+import { Locator, Page, expect } from "@playwright/test";
 import { Categories } from '../enums/categories.enum';
 
 
@@ -14,6 +14,7 @@ export class HomePage {
     productNames: Locator;
     sortDropdown: Locator;
     productPrices: Locator;
+    
 
   constructor(page: Page) {
   this.page = page;
@@ -23,10 +24,11 @@ export class HomePage {
   this.saw = page.getByRole('checkbox', { name: 'Saw' }).nth(1);
   this.drill = page.getByRole('checkbox', { name: 'Drill' });
   this.sander = page.getByRole('checkbox', { name: 'Sander' });
-  this.productNames = page.locator('.card-title');
+  this.productNames = page.locator('[data-test="product-name"]');
   this.sortDropdown = page.getByLabel('Sort');
   this.productPrices = page.locator('[data-test="product-price"]');
 } 
+
 
 async getPrices(): Promise<number[]> {
   const prices = await this.productPrices.allTextContents();
@@ -76,7 +78,23 @@ async getPrices(): Promise<number[]> {
   async sortBy(label: string) {
   await this.sortDropdown.selectOption({ label });
   }
-}
+  
+  async verifyProductDetails(): Promise<{
+  homeProductName: string;
+  homeProductPrice: number;
+}> {
+  const homeProductName = await this.productNames.first().textContent();
+  const homeProductPrice = await this.productPrices.first().textContent();
 
+  if (!homeProductName || !homeProductPrice) {
+    throw new Error('Product name or price is missing');
+  }
+
+  return {
+    homeProductName: homeProductName.trim(),
+    homeProductPrice: Number(homeProductPrice.replace('$', '').trim())
+  };
+}
+};
   
 

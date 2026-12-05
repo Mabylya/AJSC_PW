@@ -34,31 +34,37 @@ export default defineConfig({
   },
 
   /* Configure projects for major browsers */
-  projects: [
-    { name: 'setup-login', testMatch: /auth.login\.spec\.ts/ },
-    {
-      name: 'chromium',
-      dependencies: ['setup-login'],
-      use: {
-        ...devices['Desktop Chrome'],
-        storageState: 'playwright/.auth/user.json',
+ projects: [
+  // Авторизація для тестів зі збереженим станом
+  {
+    name: 'setup-login',
+    testMatch: /auth.login\.spec\.ts/,
+  },
+
+  // Тести з готовою авторизацією
+  {
+    name: 'chromium',
+    dependencies: ['setup-login'],
+    testIgnore: /.*\.no-auth\.spec\.ts/,
+    use: {
+      ...devices['Desktop Chrome'],
+      storageState: 'playwright/.auth/user.json',
+    },
+  },
+
+  // Тести без попередньої авторизації
+  {
+   name: 'chromium-fixture-login',
+  testMatch: /.*\.fixture-login\.spec\.ts/,
+    use: {
+      ...devices['Desktop Chrome'],
+      storageState: {
+        cookies: [],
+        origins: [],
       },
     },
-    {
-      name: 'firefox',
-      dependencies: ['setup-login'],
-      use: { ...devices['Desktop Firefox'],
-        storageState: 'playwright/.auth/user.json',
-       },
-    },
+  },
 
-    {
-      name: 'webkit',
-      dependencies: ['setup-login'],
-      use: { ...devices['Desktop Safari'],
-        storageState: 'playwright/.auth/user.json',
-       },
-    },
 
     /* Test against mobile viewports. */
     // {

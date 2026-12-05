@@ -23,5 +23,6 @@
   "include": [
     "pages/**/*.ts",
     "tests/**/*.ts",
+    "**/*.ts",
     "**playwright.config.ts"]
 }

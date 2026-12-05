@@ -4,16 +4,19 @@ export class LoginPage {
     page: Page;
     emailField: Locator;
     passwordField: Locator;
+    submit: Locator;
     constructor(page: Page){
         this.page=page; 
-        this.emailField = this.page.locator('email');
-        this.passwordField = this.page.locator('password');
+        this.emailField = this.page.getByTestId('email');
+        this.passwordField = this.page.getByTestId('password');
+        this.submit = this.page.getByTestId('login-submit');
     }
 	async login(email: string, password: string) {
-		await this.page.getByTestId('email').fill(email);
-		await this.page.getByTestId('password').fill(password);
+		await this.emailField.fill(email);
+		await this.passwordField.fill(password);
 		//Click the Login button.
-		await this.page.getByTestId('login-submit').click();
+		await this.submit.click();
+        
 	}
     async goto() {
     await this.page.goto('/auth/login');

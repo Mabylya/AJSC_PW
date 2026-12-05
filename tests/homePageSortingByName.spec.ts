@@ -1,21 +1,21 @@
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../pages/home.page';
+import { expect } from '@playwright/test';
+import {test} from '../app.fixtures';
 
 [
   { sort: 'Name (A - Z)', ascending: true },
   { sort: 'Name (Z - A)', ascending: false },
 ].forEach(({ sort, ascending }) => {
-  test(`Verify user can sort products by ${sort}`, async ({ page }) => {
-    const homePage = new HomePage(page);
+  test(`Verify user can sort products by ${sort}`, async ({ app, page }) => {
+    
 
-    await homePage.goto();
+    await app.homePage.goto();
 
     await Promise.all([
       page.waitForResponse(response =>
         response.url().includes('/products') &&
         response.status() === 200
       ),
-      homePage.selectSander(),
+      app.homePage.selectSander(),
     ]);
 
     await Promise.all([
@@ -23,10 +23,10 @@ import { HomePage } from '../pages/home.page';
         response.url().includes('/products') &&
         response.status() === 200
       ),
-      homePage.sortBy(sort),
+      app.homePage.sortBy(sort),
     ]);
 
-    const productNames = (await homePage.productNames.allTextContents())
+    const productNames = (await app.homePage.productNames.allTextContents())
       .map(name => name.trim());
 
     const expected = [...productNames].sort((a, b) =>
