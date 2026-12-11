@@ -1,4 +1,4 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices } from "@playwright/test";
 
 /**
  * Read environment variables from file.
@@ -12,7 +12,7 @@ import { defineConfig, devices } from '@playwright/test';
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
-  testDir: './tests',
+  testDir: "./tests",
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -22,49 +22,48 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: "html",
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-     baseURL: 'https://practicesoftwaretesting.com',
+    baseURL: "https://practicesoftwaretesting.com",
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
-    testIdAttribute: 'data-test',
+    trace: "on-first-retry",
+    testIdAttribute: "data-test",
   },
 
   /* Configure projects for major browsers */
- projects: [
-  // Авторизація для тестів зі збереженим станом
-  {
-    name: 'setup-login',
-    testMatch: /auth.login\.spec\.ts/,
-  },
-
-  // Тести з готовою авторизацією
-  {
-    name: 'chromium',
-    dependencies: ['setup-login'],
-    testIgnore: /.*\.no-auth\.spec\.ts/,
-    use: {
-      ...devices['Desktop Chrome'],
-      storageState: 'playwright/.auth/user.json',
+  projects: [
+    // Авторизація для тестів зі збереженим станом
+    {
+      name: "setup-login",
+      testMatch: /auth.login\.spec\.ts/,
     },
-  },
 
-  // Тести без попередньої авторизації
-  {
-   name: 'chromium-fixture-login',
-  testMatch: /.*\.fixture-login\.spec\.ts/,
-    use: {
-      ...devices['Desktop Chrome'],
-      storageState: {
-        cookies: [],
-        origins: [],
+    // Тести з готовою авторизацією
+    {
+      name: "chromium",
+      dependencies: ["setup-login"],
+      testIgnore: /.*\.no-auth\.spec\.ts/,
+      use: {
+        ...devices["Desktop Chrome"],
+        storageState: "playwright/.auth/user.json",
       },
     },
-  },
 
+    // Тести без попередньої авторизації
+    {
+      name: "chromium-fixture-login",
+      testMatch: /.*\.fixture-login\.spec\.ts/,
+      use: {
+        ...devices["Desktop Chrome"],
+        storageState: {
+          cookies: [],
+          origins: [],
+        },
+      },
+    },
 
     /* Test against mobile viewports. */
     // {
@@ -85,13 +84,12 @@ export default defineConfig({
     //   name: 'Google Chrome',
     //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     // },
-  
 
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
-  ]
+    /* Run your local dev server before starting the tests */
+    // webServer: {
+    //   command: 'npm run start',
+    //   url: 'http://localhost:3000',
+    //   reuseExistingServer: !process.env.CI,
+    // },
+  ],
 });
