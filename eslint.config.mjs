@@ -1,9 +1,9 @@
 // @ts-check
 
-import js from '@eslint/js';
-import { defineConfig } from 'eslint/config';
-import tseslint from 'typescript-eslint';
-import playwright from 'eslint-plugin-playwright';
+import js from "@eslint/js";
+import { defineConfig } from "eslint/config";
+import tseslint from "typescript-eslint";
+import playwright from "eslint-plugin-playwright";
 
 export default defineConfig(
   js.configs.recommended,
@@ -12,21 +12,21 @@ export default defineConfig(
     languageOptions: {
       parserOptions: {
         projectService: {
-            allowDefaultProject: ["eslint.config.mjs"],
+          allowDefaultProject: ["eslint.config.mjs"],
         },
         tsconfigRootDir: import.meta.dirname,
       },
     },
   },
-{
+  {
     rules: {
-    "@typescript-eslint/no-explicit-any": "warn",
-    "@typescript-eslint/no-floating-promises": "error"
-  }
-},
- {
-    files: ['tests/**'],
-    extends: [playwright.configs['flat/recommended']],
+      "@typescript-eslint/no-explicit-any": "warn",
+      "@typescript-eslint/no-floating-promises": "error",
+    },
+  },
+  {
+    files: ["tests/**"],
+    extends: [playwright.configs["flat/recommended"]],
     rules: {
       // Customize Playwright rules
       // ...

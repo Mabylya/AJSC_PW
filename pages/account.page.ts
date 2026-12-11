@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator } from "@playwright/test";
 
 export class AccountPage {
   page: Page;
@@ -9,11 +9,11 @@ export class AccountPage {
   constructor(page: Page) {
     this.page = page;
 
-    this.pageTitle = page.getByTestId('page-title');
-    this.navMenu = page.getByTestId('nav-menu');
+    this.pageTitle = page.getByTestId("page-title");
+    this.navMenu = page.getByTestId("nav-menu");
   }
 
   async goto() {
-    await this.page.goto('/account');
+    await this.page.goto("/account");
   }
 }
