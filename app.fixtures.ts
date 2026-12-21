@@ -13,16 +13,25 @@ export const test = base.extend<AppFixtures>({
     await use(app);
   },
 
-  loggedInApp: async ({ app }, use) => {
-    await app.loginPage.goto();
+  loggedInApp: async ({ app, request }, use) => {
+  const response = await request.post(
+    "https://api.practicesoftwaretesting.com/users/login",
+    {
+      data: {
+        email: "customer@practicesoftwaretesting.com",
+        password: "welcome01",
+      },
+    },
+  );
 
-    await app.loginPage.login(
-      "customer@practicesoftwaretesting.com",
-      "welcome01",
-    );
+  const responseBody = await response.json();
 
-    await app.loginPage.page.waitForURL(/account/);
+  await app.loginPage.page.addInitScript((token) => {
+    localStorage.setItem("auth-token", token);
+  }, responseBody.access_token);
 
-    await use(app);
-  },
+  await app.loginPage.page.goto("/");
+
+  await use(app);
+},
 });
