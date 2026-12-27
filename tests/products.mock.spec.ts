@@ -1,7 +1,9 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { mockProducts } from '../test-data/products.mock.data';
+import { test } from "../app.fixtures";
 
-test('should display 20 mocked products', async ({ page }) => {
+
+test('should display 20 mocked products', async ({ app, page }) => {
  await page.route('**/products**', async (route) => {
   await route.fulfill({
     status: 200,
@@ -18,9 +20,9 @@ test('should display 20 mocked products', async ({ page }) => {
   
  });
 });
- await page.goto('/');
+ await app.homePage.goto();
 
 
-  const products = page.getByTestId('product-name');
-  await expect(products).toHaveCount(20);
+  
+  await expect(app.homePage.productNames).toHaveCount(20);
 });
